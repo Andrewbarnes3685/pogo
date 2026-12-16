@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - TrainerDex</title>
+  <meta name="theme-color" content="#111113">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #111113;
+      color: #f2efeb;
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #18181b;
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid #27272a;
+    }
+    h1 { color: #facc15; font-size: 28px; margin-top: 0; }
+    h2 { color: #facc15; font-size: 20px; border-bottom: 1px solid #27272a; padding-bottom: 8px; margin-top: 24px; }
+    p, li { color: #d4d4d8; font-size: 14px; }
+    ul { padding-left: 20px; }
+    .badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.15);
+      color: #facc15;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+    a { color: #facc15; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #27272a; font-size: 12px; color: #71717a; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Google Play Store & Web Compliance</span>
+    <h1>Privacy Policy for TrainerDex</h1>
+    <p>Last updated: October 1, 2026</p>
+
+    <p>This Privacy Policy describes how <strong>TrainerDex</strong> ("we", "our", or "the application") collects, stores, and protects user information when you use our mobile and web applications.</p>
+
+    <h2>1. Information Collection and Storage</h2>
+    <p>TrainerDex is architected with a privacy-first, local-first philosophy:</p>
+    <ul>
+      <li><strong>Local Preferences & Watchlists:</strong> Your saved events, watchlist bookmarks, custom event reminders, and trainer profile configurations are stored locally on your device via HTML5 LocalStorage. This data never leaves your device unless you explicitly export it.</li>
+      <li><strong>Geolocation Data:</strong> When you tap "Activate Radar" or request GPS distance calculations, the app requests one-time client-side device location strictly to calculate approximate proximity (in miles) to local venue locations. Geolocation data is never logged, sold, or shared with third parties.</li>
+      <li><strong>Notification API Permissions:</strong> If you enable raid alarm notifications, the application triggers client-side browser notifications before event start times. No push server or tracking telemetry is used.</li>
+    </ul>
+
+    <h2>2. Third-Party Integrations and APIs</h2>
+    <p>The application interacts with:</p>
+    <ul>
+      <li><strong>Public Game Intelligence APIs:</strong> Public creature data and sprites are loaded and cached via Service Worker (Cache-First strategy) for offline operation.</li>
+      <li><strong>Google Calendar:</strong> If you tap "Add to Google Calendar", you are redirected to the official Google Calendar URL with event parameters. We do not access or read your Google Calendar.</li>
+    </ul>
+
+    <h2>3. Children's Privacy</h2>
+    <p>TrainerDex does not collect personally identifiable information from anyone, including children under 13.</p>
+
+    <h2>4. Contact Information</h2>
+    <p>If you have any questions about this Privacy Policy or deployment, contact the developer at: <a href="mailto:support@trainerdex.app">support@trainerdex.app</a></p>
+
+    <div class="footer">
+      <p>&copy; 2026 TrainerDex. Built for the trainer community.</p>
+    </div>
+  </div>
+</body>
+</html>

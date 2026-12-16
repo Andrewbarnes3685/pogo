@@ -1,0 +1,8 @@
+{
+  "name": "TrainerDex - Event Tracker",
+  "description": "An immersive event tracker, schedule coordinator, and active event mapping planner for trainers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

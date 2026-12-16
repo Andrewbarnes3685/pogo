@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script id="vite-suppressor">
+      // Filter out Vite HMR WebSocket connection messages as per environment constraints
+      (function() {
+        const origError = console.error;
+        const origWarn = console.warn;
+        const origInfo = console.info;
+        const isViteMsg = function(...args) {
+          return args.some(arg => typeof arg === 'string' && (arg.includes('[vite]') || arg.includes('WebSocket') || arg.includes('ws://') || arg.includes('wss://')));
+        };
+        console.error = function(...args) {
+          if (isViteMsg(...args)) return;
+          origError.apply(console, args);
+        };
+        console.warn = function(...args) {
+          if (isViteMsg(...args)) return;
+          origWarn.apply(console, args);
+        };
+        console.info = function(...args) {
+          if (isViteMsg(...args)) return;
+          origInfo.apply(console, args);
+        };
+        window.addEventListener('error', function(e) {
+          if (e && e.message && (e.message.includes('[vite]') || e.message.includes('WebSocket'))) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function(e) {
+          if (e && e.reason && (String(e.reason).includes('[vite]') || String(e.reason).includes('WebSocket'))) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        }, true);
+        if (typeof window !== 'undefined' && window.WebSocket) {
+          const OrigWS = window.WebSocket;
+          window.WebSocket = function(url, protocols) {
+            if (
+              (typeof protocols === 'string' && (protocols.includes('vite') || protocols.includes('hmr'))) ||
+              (Array.isArray(protocols) && protocols.some(p => p.includes('vite') || p.includes('hmr'))) ||
+              (typeof url === 'string' && (url.includes('token=') || url.includes('vite-ping')))
+            ) {
+              const dummy = new EventTarget();
+              dummy.readyState = 1;
+              dummy.url = url;
+              dummy.send = function() {};
+              dummy.close = function() { dummy.readyState = 3; };
+              dummy.addEventListener = EventTarget.prototype.addEventListener.bind(dummy);
+              dummy.removeEventListener = EventTarget.prototype.removeEventListener.bind(dummy);
+              dummy.dispatchEvent = EventTarget.prototype.dispatchEvent.bind(dummy);
+              setTimeout(() => {
+                const ev = new Event('open');
+                dummy.dispatchEvent(ev);
+                if (typeof dummy.onopen === 'function') dummy.onopen(ev);
+              }, 0);
+              return dummy;
+            }
+            return new OrigWS(url, protocols);
+          };
+          window.WebSocket.prototype = OrigWS.prototype;
+          window.WebSocket.CONNECTING = 0;
+          window.WebSocket.OPEN = 1;
+          window.WebSocket.CLOSING = 2;
+          window.WebSocket.CLOSED = 3;
+        }
+      })();
+    </script>
+    <title>TrainerDex - Event Tracker</title>
+    <meta name="description" content="An immersive event tracker, schedule coordinator, and active event mapping planner for trainers." />
+    <meta property="og:title" content="TrainerDex - Event Tracker" />
+    <meta property="og:description" content="An immersive event tracker, schedule coordinator, and active event mapping planner for trainers." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#111113" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TrainerDex" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TrainerDex - Event Tracker & Universal Trainer Utility",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web, iOS, Android, Windows",
+        "description": "24-month rolling Pokémon event compiler, 18-type weakness calculator, Pokémon GO Raid Hundo CP lookup, TCG fair-trade ledger, and VGC strategy coach.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
